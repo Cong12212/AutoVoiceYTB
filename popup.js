@@ -5,6 +5,7 @@ const rateSlider  = document.getElementById('rate');
 const rateVal     = document.getElementById('rate-val');
 const volSlider   = document.getElementById('vol');
 const volVal      = document.getElementById('vol-val');
+const showVi      = document.getElementById('show-vi');
 const saveNote    = document.getElementById('save-note');
 
 let saveTimer = null;
@@ -19,12 +20,14 @@ function save() {
   chrome.storage.sync.set({
     voiceName: voiceSelect.value,
     rate: parseFloat(rateSlider.value),
-    origVolLevel: parseInt(volSlider.value, 10)
+    origVolLevel: parseInt(volSlider.value, 10),
+    showVi: showVi.checked
   }, showSaved);
 }
 
 // Load saved settings
-chrome.storage.sync.get({ voiceName: '', rate: 1.0, origVolLevel: 0 }, prefs => {
+chrome.storage.sync.get({ voiceName: '', rate: 1.0, origVolLevel: 0, showVi: true }, prefs => {
+  showVi.checked = prefs.showVi;
   rateSlider.value = prefs.rate;
   rateVal.textContent = parseFloat(prefs.rate).toFixed(2).replace(/\.?0+$/, '') + '×';
   volSlider.value = prefs.origVolLevel;
@@ -69,3 +72,4 @@ volSlider.addEventListener('input', () => {
 volSlider.addEventListener('change', save);
 
 voiceSelect.addEventListener('change', save);
+showVi.addEventListener('change', save);

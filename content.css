@@ -1,0 +1,21 @@
+#ytev-subs {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 86%;
+  padding: .45em .8em .5em;
+  border-radius: 6px;
+  background: rgba(8, 8, 8, .86);
+  text-align: center;
+  font-family: Roboto, Arial, sans-serif;
+  line-height: 1.35;
+  pointer-events: none;
+  z-index: 40;
+}
+#ytev-subs .ytev-en { color: #b4b4b4; font-weight: 500; }
+#ytev-subs .ytev-en .ytev-read { color: #ffe14d; }
+#ytev-subs .ytev-vi { margin-top: .3em; color: #c9d6e2; font-size: .74em; }
+#ytev-subs .ytev-vi[hidden] { display: none; }
+html.ytev-on #movie_player .ytp-caption-window-container { display: none !important; }
